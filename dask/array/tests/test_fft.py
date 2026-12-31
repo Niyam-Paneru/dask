@@ -116,6 +116,13 @@ def test_wrap_bad_kind():
 
 
 @pytest.mark.parametrize("funcname", all_nd_funcnames)
+@pytest.mark.parametrize("s", [(8,), (8, 9, 10)])
+def test_fft2n_mismatched_shape_and_axes(funcname: str, s: tuple[int, ...]) -> None:
+    with pytest.raises(ValueError, match="Shape and axes have different lengths"):
+        getattr(da.fft, funcname)(darr3, s=s, axes=(0, 1))
+
+
+@pytest.mark.parametrize("funcname", all_nd_funcnames)
 @pytest.mark.parametrize("dtype", ["float32", "float64"])
 def test_nd_ffts_axes(funcname, dtype):
     np_fft = getattr(np.fft, funcname)
