@@ -188,6 +188,9 @@ def fft_wrap(fft_func, kind=None, dtype=None, allow_fftpack=False):
         elif len(set(axes)) < len(axes):
             raise ValueError("Duplicate axes not allowed.")
 
+        if s is not None and len(s) != len(axes):
+            raise ValueError("Shape and axes have different lengths.")
+
         _dtype = dtype
         if _dtype is None:
             sample = np.ones(a.ndim * (8,), dtype=a.dtype)
