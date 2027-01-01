@@ -185,11 +185,11 @@ def fft_wrap(fft_func, kind=None, dtype=None, allow_fftpack=False):
                     axes = tuple(range(len(s)))
             else:
                 axes = (-1,)
-        elif len(set(axes)) < len(axes):
-            raise ValueError("Duplicate axes not allowed.")
 
         if s is not None and len(s) != len(axes):
             raise ValueError("Shape and axes have different lengths.")
+        if len(set(axes)) < len(axes):
+            raise ValueError("Duplicate axes not allowed.")
 
         _dtype = dtype
         if _dtype is None:

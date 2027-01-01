@@ -122,6 +122,13 @@ def test_fft2n_mismatched_shape_and_axes(funcname: str, s: tuple[int, ...]) -> N
         getattr(da.fft, funcname)(darr3, s=s, axes=(0, 1))
 
 
+def test_fft2_duplicate_axes_with_shape() -> None:
+    with pytest.raises(ValueError, match="Shape and axes have different lengths"):
+        da.fft.fft2(darr3, s=(8,), axes=(0, 0))
+    with pytest.raises(ValueError, match="Duplicate axes not allowed"):
+        da.fft.fft2(darr3, s=(8, 9), axes=(0, 0))
+
+
 @pytest.mark.parametrize("funcname", all_nd_funcnames)
 @pytest.mark.parametrize("dtype", ["float32", "float64"])
 def test_nd_ffts_axes(funcname, dtype):
